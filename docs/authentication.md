@@ -11,7 +11,8 @@ run42 license
 
 The login prompt hides the token. `run42 license` reports the token source,
 holder and signed-license expiry without printing credentials. A token alone
-does not grant product access; your account must have Run42 enabled.
+does not grant product access: your account needs Run42 access, which the Elan8
+Solo subscription includes.
 
 For automation, keep the token in your CI secret store and expose it as
 `ELAN8_TOKEN` only to the step running Run42. An environment token takes

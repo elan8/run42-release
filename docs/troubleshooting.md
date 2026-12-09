@@ -1,17 +1,28 @@
 # Troubleshooting
 
+Before composing a model, Run42 prints the errors and warnings it finds in your
+files, as `file:line:column: severity: message`, the same diagnostics the Spec42
+editor shows. Read those lines first: the error that follows usually names their
+consequence.
+
 | Symptom | What to check |
 | --- | --- |
 | Command is not found | Add the unpacked directory to PATH, or run the executable by its full path. In PowerShell use `./run42.exe`. |
 | No API token or product access | Run `run42 login`, then `run42 license`. Confirm the account has Run42 access. `ELAN8_TOKEN` overrides saved login. |
-| Standard or domain library missing | Restore the complete archive. Keep `sysml-stdlib/`, `domain-library/`, `modelica/` and `engines/` beside the executable. |
+| `Import target 'Elan8::…' does not resolve`, and parts do not resolve | The domain library is missing. Restore the complete archive: keep `sysml-stdlib/`, `domain-library/`, `modelica/` and `engines/` beside the executable. |
+| `a connection end … does not resolve` | A part or port name in a `connect` is misspelt; the warning above gives its line. |
+| `… is a plain number, but the Modelica class needs a quantity in …` | Write the value with a unit, such as `100 [micro * F]`. |
+| `… has no value Run42 can use` | The value's expression does not evaluate, usually because a unit or name does not resolve; the warning above names it. SysML writes `[milli * s]`, not `[ms]`. Inside a part with its own feature named like a unit, such as a mass's `m`, write `[SI::m]`. |
+| `warning: … has no value; the Modelica class default … applies` | The part declares the attribute but the model leaves it empty. Give it a value. |
+| `state … contains the nested state …` | Nested states are not supported yet; flatten them into one level of states. |
+| A case is `not_run` | Pass that case's execution file with another `--driver`. |
 | Names become ambiguous | Do not add a second copy of the domain library. Supply extra paths only for project libraries the model needs. |
 | Unbound or missing Modelica input | Supply a compatible `--input` or an explicit driver binding. A synthesized zero is not an authored default. |
-| Unit mismatch | Compare the authored quantity and compiler-reported unit; physical verification comparisons currently require the same unit spelling. |
 | A case returns error | Read its diagnostic and evidence. Unsupported execution and missing observations are not failed assertions or successful verification. |
 | Engine fails or initialization is inconsistent | Retain the diagnostic, run settings and model. Do not loosen tolerances or invent starts just to obtain a plausible result. |
-| Process engine is missing | Default embedded mode needs no executable. Explicit process mode needs separately installed Rumoca 0.10.4, selected with `RUMOCA`. |
+| The engine is missing | Restore `engines/` from the archive. `RUMOCA`, when set, must name a compatible Rumoca 0.10.4 executable. |
+| The first run is slow | Run42 reads each Modelica class's interface from the engine on first use and caches it; later runs are faster. |
 
 When reporting a problem, include `run42 --version`, the command and settings,
-diagnostic text and a minimal model you can share. Remove tokens and sensitive
-model data. Review the [supported scope](supported-scope.md) first.
+the diagnostic text and a minimal model you can share. Remove tokens and
+sensitive model data. Review the [supported scope](supported-scope.md) first.

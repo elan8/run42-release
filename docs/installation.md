@@ -1,17 +1,15 @@
 # Installation
 
-**No beta package is published yet.** When the first validated release is
-available, download its archive and `SHA256SUMS.txt` from
+Download the archive for your platform and `SHA256SUMS.txt` from
 [Releases](https://github.com/elan8/run42-release/releases). The instructions
-below apply to those complete packages, not to a source checkout.
+below apply to those complete packages.
 
 | Platform | Archive name | Runtime |
 | --- | --- | --- |
 | Linux x86_64 | `run42-<version>-linux-x64.tar.gz` | glibc 2.35 or later |
 | Windows x86_64 | `run42-<version>-windows-x64.zip` | 64-bit Windows |
 
-The build pipeline also prepares macOS packages. They are not part of the
-initial Linux/Windows beta installation promise until validated releases exist.
+macOS is not supported yet.
 
 On Linux, compare the archive's hash with its line in `SHA256SUMS.txt`, then
 extract it:
@@ -37,6 +35,7 @@ downloaded version in each command.
 Keep `engines/`, `modelica/`, `sysml-stdlib/`, `domain-library/`, `licenses/` and
 the notices beside the executable. Move the whole directory when relocating it.
 Add that directory to PATH to use `run42` from any workspace. Rust, Python and
-a separate Rumoca executable are not needed for the default embedded engine.
+a separate Rumoca installation are not needed: the package's `engines/` directory
+holds the Rumoca 0.10.4 executable that Run42 starts.
 
 Then [log in](authentication.md) and [run the first example](getting-started.md).

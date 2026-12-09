@@ -1,6 +1,6 @@
 # Documentation publishing
 
-The site publishes an explicitly unreleased beta guide from `docs/*.md`.
+The site publishes the guide for the current release from `docs/*.md`.
 Generated pages in `site/.generated` are disposable. Keep implementation code
 and internal capability/catalog administration out of this public repository.
 
