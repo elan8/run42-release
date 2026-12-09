@@ -24,8 +24,17 @@ equation, not a substitute for executing the simulation. Numerical results
 depend on the recorded solver settings; the default run uses rtol and atol 1e-6.
 
 The run record identifies inputs, model and library fingerprints, engine,
-tolerances, initial inputs and omitted connections. Keep it with the CSV.
-See [results](results.md) before relying on a trajectory.
+tolerances, initial inputs, omitted connections and the Modelica parameters
+left at their class defaults. Keep it with the CSV. See [results](results.md)
+before relying on a trajectory.
+
+The first run of a model built from library parts takes longer, about 15 seconds
+for this circuit, because Run42 reads each Modelica class's interface from the
+engine. It caches those interfaces, so later runs take about half as long.
+
+If the model has a mistake, Run42 first prints the problems it found in your
+files, with file, line and column, then says what to change. See
+[troubleshooting](troubleshooting.md).
 
 For an authored verification example:
 

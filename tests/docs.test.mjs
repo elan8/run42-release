@@ -15,9 +15,10 @@ test('repository-relative guide links resolve before generation', () => {
   }
 });
 
-test('preview guides do not advertise a nonexistent released version or private implementation', () => {
-  assert.match(readFileSync(resolve(root, 'docs/index.md'), 'utf8'), /Unreleased beta/);
-  assert.match(readFileSync(resolve(root, 'docs/installation.md'), 'utf8'), /No beta package is published yet/);
+test('the guides name the released version and no private implementation', () => {
+  const version = '0.1.0';
+  assert.match(readFileSync(resolve(root, 'docs/index.md'), 'utf8'), new RegExp(`Run42 ${version.replaceAll('.', '\\.')}`));
+  assert.doesNotMatch(readFileSync(resolve(root, 'docs/installation.md'), 'utf8'), /No beta package is published yet/);
   for (const page of pages) {
     const content = readFileSync(resolve(root, 'site/.generated', page), 'utf8');
     assert.doesNotMatch(content, /github\.com\/elan8\/run42\/(?:blob|tree|issues)|run42\.simulate|CAPABILITIES\.md|ELAN8_BACKEND_READ_TOKEN/);
