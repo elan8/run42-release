@@ -16,7 +16,7 @@ test('repository-relative guide links resolve before generation', () => {
 });
 
 test('the guides name the released version and no private implementation', () => {
-  const version = '0.1.0';
+  const version = '0.1.1';
   assert.match(readFileSync(resolve(root, 'docs/index.md'), 'utf8'), new RegExp(`Run42 ${version.replaceAll('.', '\\.')}`));
   assert.doesNotMatch(readFileSync(resolve(root, 'docs/installation.md'), 'utf8'), /No beta package is published yet/);
   for (const page of pages) {

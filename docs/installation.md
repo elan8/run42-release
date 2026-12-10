@@ -36,6 +36,6 @@ Keep `engines/`, `modelica/`, `sysml-stdlib/`, `domain-library/`, `licenses/` an
 the notices beside the executable. Move the whole directory when relocating it.
 Add that directory to PATH to use `run42` from any workspace. Rust, Python and
 a separate Rumoca installation are not needed: the package's `engines/` directory
-holds the Rumoca 0.10.4 executable that Run42 starts.
+holds the Rumoca 0.11.1 executable that Run42 starts.
 
 Then [log in](authentication.md) and [run the first example](getting-started.md).

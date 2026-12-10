@@ -27,7 +27,7 @@ while they are migrated to domain-library parts.
 ## Firmware in the loop
 
 `examples/bldc` ships with its firmware built for WebAssembly (`foc.wasm`,
-`block.wasm`). Each execution file wires one firmware variant to the motor:
+`block.wasm`), which is [deprecated](supported-scope.md#deprecated). Each execution file wires one firmware variant to the motor:
 
 ```sh
 run42 verify examples/bldc --driver examples/bldc/foc.json --out foc-verdicts.json --trace-dir foc-traces

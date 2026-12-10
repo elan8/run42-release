@@ -20,7 +20,7 @@ consequence.
 | Unbound or missing Modelica input | Supply a compatible `--input` or an explicit driver binding. A synthesized zero is not an authored default. |
 | A case returns error | Read its diagnostic and evidence. Unsupported execution and missing observations are not failed assertions or successful verification. |
 | Engine fails or initialization is inconsistent | Retain the diagnostic, run settings and model. Do not loosen tolerances or invent starts just to obtain a plausible result. |
-| The engine is missing | Restore `engines/` from the archive. `RUMOCA`, when set, must name a compatible Rumoca 0.10.4 executable. |
+| The engine is missing | Restore `engines/` from the archive. `RUMOCA`, when set, must name a compatible Rumoca 0.11.1 executable. |
 | The first run is slow | Run42 reads each Modelica class's interface from the engine on first use and caches it; later runs are faster. |
 
 When reporting a problem, include `run42 --version`, the command and settings,

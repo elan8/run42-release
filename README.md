@@ -8,8 +8,8 @@ This public repository holds binary releases, examples and the
 [user guide](https://elan8.github.io/run42-release/). Run42 is proprietary
 software by [Elan8](https://www.elan8.com).
 
-**Run42 0.1.0** is available for Linux x64 and Windows x64 from
-[Releases](https://github.com/elan8/run42-release/releases). It is a first
+**Run42 0.1.1** is available for Linux x64 and Windows x64 from
+[Releases](https://github.com/elan8/run42-release/releases). It is an early
 release with a deliberately narrow scope: read the
 [supported scope](docs/supported-scope.md) before relying on its results.
 
