@@ -71,7 +71,7 @@ then action evaluate {
 return verdict : VerdictKind = evaluate.verdict;
 ```
 
-In 0.2 the verdict's `sampling` record gives the number of frames checked, the
+In 0.2 the verdict's `sampling` record gives the number of distinct times checked, the
 first and last observation times, the largest interval, and its source.
 Physical whole-run checks use 200 grid points by default, plus stimulus
 boundaries. Set the grid size with `--trace-points N`.
