@@ -33,15 +33,13 @@ component's initialization assumptions.
 
 ## Verdicts
 
-Run42 0.2 changes when assertions are evaluated. See the [whole-run verification preview](verification-0.2.md) for the new semantics and the end-time migration pattern.
-
 `run42 verify` writes one record per case:
 
 | Verdict | Meaning |
 | --- | --- |
 | `pass` | The executed observations satisfied the authored assertions |
 | `fail` | They did not |
-| `inconclusive` | The case ran but has no assertion to judge |
+| `inconclusive` | The case ran but lacked sufficient observations or a check to judge |
 | `error` | The case could not be executed; the detail says why |
 | `not_run` | No `--driver` selected a case that needs its plant |
 

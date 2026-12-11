@@ -1,7 +1,7 @@
 # Installation
 
-Download the archive for your platform and `SHA256SUMS.txt` from
-[Releases](https://github.com/elan8/run42-release/releases). The instructions
+Download the archive for your platform and `SHA256SUMS.txt` from the
+[Run42 0.2.0 release](https://github.com/elan8/run42-release/releases/tag/v0.2.0). The instructions
 below apply to those complete packages.
 
 | Platform | Archive name | Runtime |
@@ -39,3 +39,5 @@ a separate Rumoca installation are not needed: the package's `engines/` director
 holds the Rumoca 0.11.1 executable that Run42 starts.
 
 Then [log in](authentication.md) and [run the first example](getting-started.md).
+On the first firmware run, Run42 downloads and verifies its pinned LabWired
+host. See [offline host installation](cli.md#extensions-install) if needed.

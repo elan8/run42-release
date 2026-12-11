@@ -13,7 +13,7 @@ regressions check against actual simulation results.
 Each model also states a requirement and a test case that checks it against a
 simulation:
 
-| Folder | Requirement | Assertion |
+| Folder | Requirement | End-time check |
 | --- | --- | --- |
 | `electrical` | `chargesInFiveSeconds` | after 5 s, `capacitorVoltage >= 4.9 [V]` (it reaches 4.97 V) |
 | `mechanical` | `settlesInThreeSeconds` | after 3 s, `displacement` is within ±1 mm (it is −0.15 mm) |
@@ -27,7 +27,7 @@ folders above still bring their own Modelica; they move onto domain-library part
 Keep the unpacked Run42 installation intact, then run from its directory:
 
 ```bash
-run42 run examples/electrical --root RcCharging::Circuit --t-end 5s --out rc
+run42 run examples/domain-rc-circuit --scenario DomainRc::charge --out rc
 run42 run examples/mechanical --root Oscillator::Oscillator --t-end 3s --out oscillator
 ```
 
@@ -41,14 +41,14 @@ run42 verify examples/mechanical --out oscillator-verdicts.json
 Each run writes `<out>.csv`, with one column per variable (for example
 `capacitor.v` or `spring.extension`), and `<out>.run.json`, which records the
 model, engine and settings that produced it. `verify` writes one record per
-test case with its verdict (`pass`, `fail` or `error`), the requirements it
+test case with its verdict, the requirements it
 verifies, the simulated values the assertions read, and the same provenance.
 
 ## Report the verdict with Doc42
 
 `examples/electrical/Report.sysml` is a [Doc42](https://elan8.com/products/doc42)
 verification report. It shows each requirement with the verdict of the case that
-verifies it, and the case results with their time and detail. Write the verdicts
+verifies it, and the case results with their time, sampling and detail. Write the verdicts
 next to it, then build the report:
 
 ```bash
@@ -79,7 +79,9 @@ The case's subject is the assembly itself, here `subject circuit : Circuit;`. Be
 
 - The stimulus may only wait: `action switchOn { accept after 5 [s]; }` runs the
   simulation for 5 s.
-- An assertion reads attributes of the assembly. Each one it reads must either
+- The returned `PassIf` verdict reads attributes of the assembly at the end of
+  the stimulus. Use a case assertion for a condition that must hold at each
+  recorded observation. Each attribute the check reads must either
   have a value or be bound to a component variable, for example
   `bind capacitorVoltage = capacitor.v;`. The component declares that attribute
   (`attribute v : ElectricPotentialValue;`), and the name matches the Modelica
@@ -88,6 +90,8 @@ The case's subject is the assembly itself, here `subject circuit : Circuit;`. Be
   (`Real v(unit = "V")`) and compare with the same spelling (`4.9 [V]`).
 - A case whose assertion fails is `fail`. A case that cannot be run or judged,
   for example because an attribute is not bound, is `error`, never `pass`.
+
+The release packages also include [BLDC and hotend firmware examples](../docs/examples.md#firmware-in-the-loop).
 
 ## Limits
 

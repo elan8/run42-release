@@ -16,7 +16,7 @@ test('repository-relative guide links resolve before generation', () => {
 });
 
 test('the guides name the released version and no private implementation', () => {
-  const version = '0.1.1';
+  const version = '0.2.0';
   assert.match(readFileSync(resolve(root, 'docs/index.md'), 'utf8'), new RegExp(`Run42 ${version.replaceAll('.', '\\.')}`));
   assert.doesNotMatch(readFileSync(resolve(root, 'docs/installation.md'), 'utf8'), /No beta package is published yet/);
   for (const page of pages) {
@@ -24,4 +24,10 @@ test('the guides name the released version and no private implementation', () =>
     assert.doesNotMatch(content, /github\.com\/elan8\/run42\/(?:blob|tree|issues)|run42\.simulate|CAPABILITIES\.md|ELAN8_BACKEND_READ_TOKEN/);
     assert.doesNotMatch(content, /releases\/(?:download|tag)\/v0\.0\.0/);
   }
+});
+
+test('the 0.1.1 archive links to the matching starter files', () => {
+  assert.ok(pages.includes('0.1.1/index.md'));
+  const gettingStarted = readFileSync(resolve(root, 'site/.generated/0.1.1/getting-started.md'), 'utf8');
+  assert.match(gettingStarted, /run42-release\/tree\/v0\.1\.1\/examples\/domain-rc-circuit/);
 });

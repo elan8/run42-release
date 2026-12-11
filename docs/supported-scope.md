@@ -7,7 +7,7 @@ settings, initialization and approximation details.
 | Area | Implemented scope |
 | --- | --- |
 | Physical simulation | Scalar assemblies of explicitly bound Modelica components; authored scalar parameters and constant Real inputs |
-| Component libraries | The Elan8 domain library 0.10.0, whose electrical, translational, rotational and drivetrain parts are bound to the Modelica Standard Library 4.1.0 or the Elan8 Modelica package; your own Modelica classes as an advanced path |
+| Component libraries | The Elan8 domain library 0.11.0, whose electrical, thermal, translational, rotational and drivetrain parts are bound to the Modelica Standard Library 4.1.0 or the Elan8 Modelica package; your own Modelica classes as an advanced path |
 | Behaviour | SysML state machines with one level of states |
 | Firmware in the loop | Cortex-M firmware (ELF) on LabWired's microcontroller models. On Linux and Windows x64, Run42 installs its pinned LabWired host on first use |
 | Coupling | Sampled coupling at discrete events and requested observations; no continuous crossing-time error bound |
