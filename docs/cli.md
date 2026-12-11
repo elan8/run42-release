@@ -3,7 +3,7 @@
 ## run
 
 ```sh
-run42 run MODEL [LIBRARY ...] --root QUALIFIED_PART --t-end DURATION [OPTIONS]
+run42 run MODEL [LIBRARY ...] (--scenario NAME | --root QUALIFIED_PART --t-end DURATION) [OPTIONS]
 ```
 
 Select a part definition and simulate its bound physical assembly. Additional
@@ -12,24 +12,29 @@ automatically unless a supplied library already provides it.
 
 | Option | Meaning | Default |
 | --- | --- | --- |
-| `--root` | Qualified or uniquely resolved part-definition name | Required |
-| `--t-end` | End time, for example `5ms` or `3s` | Required |
+| `--scenario` | Qualified or uniquely resolved `SimulationScenario` for the subject, timing, solver and inputs | None |
+| `--root` | Qualified or uniquely resolved part-definition name | Scenario subject if selected, otherwise required |
+| `--t-end` | End time, for example `5ms` or `3s` | Scenario stop time if selected, otherwise required |
 | `--points` | Number of trajectory output points | 200 |
 | `--input NAME=VALUE[UNIT]` | Explicit constant scalar input; repeatable | No invented input values |
 | `--rtol` | Relative solver tolerance | 1e-6 |
 | `--atol` | Absolute solver tolerance | 1e-6 |
 | `--out` | Output stem for `.csv` and `.run.json` | `run42-out` |
 | `--stdlib` | Explicit SysML standard-library directory | Installed library, or `SPEC42_STDLIB_ROOT` |
-| `--driver` | Execution file binding a SysML state machine or Wasm firmware to the plant | None |
+| `--driver` | Execution file binding a SysML state machine or LabWired firmware to the plant | None |
 
 ```sh
-run42 run examples/domain-rc-circuit --root DomainRc::Circuit --t-end 5s --points 61 --rtol 1e-9 --atol 1e-11 --out rc
+run42 run examples/domain-rc-circuit --scenario DomainRc::charge --out rc
 ```
+
+Explicit timing, solver tolerance and input options override the authored
+values. Run42 reports conflicts and records the source of each setting in
+`.run.json`. Authored time-series inputs are currently unsupported.
 
 ## verify
 
 ```sh
-run42 verify MODEL [LIBRARY ...] [--driver FILE ...] [--out FILE] [--trace-dir DIRECTORY]
+run42 verify MODEL [LIBRARY ...] [--scenario NAME] [--driver FILE ...] [--out FILE] [--trace-dir DIRECTORY] [--junit FILE]
 ```
 
 **Beta.** Run authored test cases and evaluate their assertions. The output
@@ -37,10 +42,12 @@ defaults to `verdicts.json`.
 
 | Option | Meaning | Default |
 | --- | --- | --- |
-| `--driver` | Execution file of one case: its plant, bindings and optional Wasm firmware. Repeat it once per case | None |
+| `--driver` | Execution file for one case with its plant, bindings and optional LabWired firmware. Repeat it once per case | None |
+| `--scenario` | `SimulationScenario` for the physical cases, including coupled cases | None |
 | `--out` | Where the verdict records are written | `verdicts.json` |
+| `--junit` | Write the verdicts to a JUnit XML file as well | None |
 | `--trace-dir` | Directory for each case's recorded signals (`<case>.csv`) and plot (`<case>.svg`) | None |
-| `--trace-points` | Samples recorded per physical case, with `--trace-dir` | 200 |
+| `--trace-points` | Override the output grid for an uncoupled physical case | Scenario output interval if selected, otherwise 200 points |
 | `--trace-signal` | Extra plant variable to record, such as `plant.w`; repeatable | None |
 | `--stdlib` | Explicit SysML standard-library directory | Installed library |
 
@@ -65,6 +72,14 @@ select the same case.
 Read the output's verdicts as well as command errors. A case name never selects
 a scenario or supplies a passing result. See [results](results.md).
 
+## extensions install
+
+Run42 downloads and verifies the pinned LabWired host on the first firmware
+run on Linux or Windows x64. To install it ahead of time, run
+`run42 extensions install`. For an offline install or repair, copy the
+matching executable from the [extensions release](https://github.com/elan8/run42-extensions/releases)
+to the offline machine and run `run42 extensions install --from <host-executable>`.
+
 ## Account and information commands
 
 | Command | Purpose |
@@ -82,6 +97,8 @@ a scenario or supplies a passing result. See [results](results.md).
 | `ELAN8_TOKEN` | API token for automation; overrides a saved login |
 | `RUMOCA` | Another compatible Rumoca executable instead of the packaged one |
 | `RUN42_CACHE_DIR` | Where Run42 caches Modelica class interfaces. Defaults to `~/.cache/run42`, or `%LOCALAPPDATA%\run42` on Windows. Deleting it is always safe |
+| `RUN42_DATA_DIR` | Override the Run42 data directory for the installed LabWired host |
+| `RUN42_ELF_HOST` | Select a local LabWired host executable |
 
 Run42 runs Rumoca as a separate process, with startup and reply timeouts. The
 run record, rather than `--version`, identifies the engine a particular

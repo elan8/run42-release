@@ -1,19 +1,45 @@
 import { defineConfig } from 'vitepress';
-import { channel } from '../../scripts/prepare-docs.mjs';
+import { archives, release } from '../../scripts/prepare-docs.mjs';
 
-const pages = { index: 'Overview', 'supported-scope': 'Supported scope', installation: 'Installation', 'getting-started': 'Your first simulation', examples: 'Examples', authentication: 'Accounts and API tokens', cli: 'Command reference', results: 'Results and verification', troubleshooting: 'Troubleshooting' };
+const base = process.env.DOCS_BASE || '/run42-release/';
+const repo = 'elan8/run42-release';
+const groups = [
+  { text: 'Start here', pages: { index: 'Overview', installation: 'Installation', authentication: 'Accounts and API tokens', 'getting-started': 'Your first simulation' } },
+  { text: 'Use Run42', pages: { examples: 'Examples', results: 'Results and verification', 'verification-0.2': 'Upgrade to 0.2' } },
+  { text: 'Automate', pages: { cli: 'CLI reference' } },
+  { text: 'Help and reference', pages: { 'supported-scope': 'Supported scope', troubleshooting: 'Troubleshooting' } }
+];
+const sidebar = (prefix, archived) => groups.map(({ text, pages }) => ({
+  text,
+  items: Object.entries(pages)
+    .filter(([page]) => !archived || page !== 'verification-0.2')
+    .map(([page, label]) => ({ text: label, link: `${prefix}${page === 'index' ? '' : page}` }))
+}));
+
 export default defineConfig({
   title: 'Run42',
-  description: 'SysML v2 simulation and verification: beta scope, installation, examples and command reference.',
-  base: process.env.DOCS_BASE || '/run42-release/',
-  srcDir: '.generated', cleanUrls: true,
+  description: 'Run42 user guides for SysML v2 simulation and verification. Installation, examples, results and CLI reference.',
+  base, srcDir: '.generated', cleanUrls: true, lastUpdated: false,
+  vite: { publicDir: '../public' },
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }]],
   markdown: { languageAlias: { sysml: 'text', modelica: 'text' } },
+  transformHead({ pageData }) {
+    const route = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
+    return [['link', { rel: 'canonical', href: `https://elan8.github.io${base}${route}` }]];
+  },
   themeConfig: {
+    logo: '/logo.svg',
     siteTitle: 'Run42 docs',
-    nav: [{ text: channel, link: '/' }, { text: 'Downloads', link: 'https://github.com/elan8/run42-release/releases' }, { text: 'Elan8', link: 'https://www.elan8.com' }],
-    sidebar: [{ text: channel, items: Object.entries(pages).map(([page, text]) => ({ text, link: page === 'index' ? '/' : `/${page}` })) }],
+    nav: [
+      { text: 'Versions', items: [{ text: `v${release} — current release`, link: '/' }, ...archives.map(version => ({ text: `v${version} — archive`, link: `/${version}/` }))] },
+      { text: 'Elan8', link: 'https://www.elan8.com' },
+      { text: 'Product', link: 'https://www.elan8.com/products/run42' },
+      { text: `Download ${release}`, link: `https://github.com/${repo}/releases/tag/v${release}` }
+    ],
+    sidebar: Object.fromEntries([...archives.map(version => [`/${version}/`, sidebar(`/${version}/`, true)]), ['/', sidebar('/', false)]]),
     search: { provider: 'local' }, outline: [2, 3],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/elan8/run42-release' }],
-    footer: { message: 'Models and results stay local. License retrieval and refresh require online access.', copyright: 'Elan8' }
+    socialLinks: [{ icon: 'github', link: `https://github.com/${repo}` }],
+    footer: { message: 'Models and results stay local. License retrieval and refresh require online access.', copyright: 'Proprietary · © Elan8' },
+    elan8Docs: { latest: release, repo }
   }
 });

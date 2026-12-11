@@ -33,15 +33,13 @@ component's initialization assumptions.
 
 ## Verdicts
 
-Run42 0.2 changes when assertions are evaluated. See the [whole-run verification preview](verification-0.2.md) for the new semantics and the end-time migration pattern.
-
 `run42 verify` writes one record per case:
 
 | Verdict | Meaning |
 | --- | --- |
 | `pass` | The executed observations satisfied the authored assertions |
 | `fail` | They did not |
-| `inconclusive` | The case ran but has no assertion to judge |
+| `inconclusive` | The case ran but lacked sufficient observations or a check to judge |
 | `error` | The case could not be executed; the detail says why |
 | `not_run` | No `--driver` selected a case that needs its plant |
 
@@ -49,10 +47,44 @@ Inspect all records and their details; do not infer success merely from an
 output file existing. Only `pass` is evidence that a case holds.
 
 For a physical case, the record includes the observed values, units, final time,
-composition and engine. Assertions currently evaluate at the final time and
-require matching unit spellings. A passing assertion such as `v >= 4.9 V` is
-evidence for that modeled condition and configuration, not proof of every
-operating condition or hardware behaviour.
+composition and engine. Comparisons require matching unit spellings.
+
+### Whole-run assertions in 0.2
+
+**Breaking:** In 0.1.1 Run42 evaluates case assertions at the final time. In 0.2
+it checks them at each recorded physical sample and coupling boundary, and
+throughout the state-machine trace. The verdict records each assertion's first
+failure with its time and observed values. A passing assertion describes the
+observations for the run's model and configuration. It provides no evidence
+about the signal between observations.
+
+To keep a check at the end of the stimulus, compute and return the standard
+SysML `PassIf` verdict. Import `PassIf` and `VerdictKind` from
+`VerificationCases`, and place the evaluation action immediately after the
+stimulus:
+
+```sysml
+action switchOn { accept after 5 [s]; }
+then action evaluate {
+    out verdict : VerdictKind = PassIf(circuit.capacitorVoltage >= 4.9 [V]);
+}
+return verdict : VerdictKind = evaluate.verdict;
+```
+
+In 0.2 the verdict's `sampling` record gives the number of distinct times checked, the
+first and last observation times, the largest interval, and its source.
+Physical whole-run checks use 200 grid points by default, plus stimulus
+boundaries. Set the grid size with `--trace-points N`.
+
+An authored `SimulationScenario` can set the plant, stop time and output
+interval. Select it with `run42 run MODEL --scenario NAME` or
+`run42 verify MODEL --scenario NAME`. A physical case with a gap larger than
+its authored interval is inconclusive unless an observation already showed a
+violation. The records identify model settings and CLI overrides.
+
+Use `run42 verify MODEL --junit FILE` in 0.2 to write JUnit XML alongside the
+verdict JSON. The report treats failed checks as failures, inconclusive or
+failed executions as errors, and `not_run` cases as skipped.
 
 With `--trace-dir`, each case also writes its recorded signals as CSV and a plot
 as SVG; the verdict's evidence names both files with their hashes.

@@ -22,6 +22,8 @@ package RcCharging {
     private import SI::*;
     private import PhysicalModeling::*;
     private import Verification::*;
+    private import VerificationCases::PassIf;
+    private import VerificationCases::VerdictKind;
 
     port def Pin;
 
@@ -76,6 +78,9 @@ package RcCharging {
         subject circuit : Circuit;
         objective { verify chargesInFiveSeconds; }
         action switchOn { accept after 5 [s]; }
-        assert constraint { circuit.capacitorVoltage >= 4.9 [V] }
+        then action evaluate {
+            out verdict : VerdictKind = PassIf(circuit.capacitorVoltage >= 4.9 [V]);
+        }
+        return verdict : VerdictKind = evaluate.verdict;
     }
 }

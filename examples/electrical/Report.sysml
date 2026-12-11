@@ -20,7 +20,7 @@ package RcReports {
         view results {
             @Section { title = "Test results"; }
             @Table {
-                columns = "Case = name, Verifies = verifies, Verdict = verdict, Time = verdict-time, Detail = verdict-detail";
+                columns = "Case = name, Verifies = verifies, Verdict = verdict, Sampling = verdict-sampling, Detail = verdict-detail";
                 kind = "verification case";
                 verdicts = "verdicts.json";
             }

@@ -1,6 +1,7 @@
-# Whole-run verification in Run42 0.2
+# Upgrading to Run42 0.2
 
-This preview describes the upcoming 0.2 release. For the available 0.1.1 release, see [Results and verification](results.md).
+Run42 0.2 changes when verification assertions are evaluated and how firmware
+runs. See the [0.1.1 guide](0.1.1/index.md) if you still use that version.
 
 ## Assertions apply at every observed instant
 
@@ -22,10 +23,17 @@ return verdict : VerdictKind = evaluate.verdict;
 
 For a deadline, latch the event in the model and check the latch at the deadline. To check a limit during a window, guard the assertion with the observed time so the limit applies during that window.
 
-## Read the sampling evidence
+See [results and verification](results.md) for sampling records, authored
+observation intervals, traces and JUnit output.
 
-The verdict's `sampling` record gives the number of distinct times checked, the first and last observation times, the largest observed interval, and how the requested interval was selected. Choose an observation interval that can capture the transients that matter to the requirement.
+## Move firmware drivers to LabWired
 
-Select an authored `SimulationScenario` with `run42 verify MODEL --scenario NAME`. An authored `outputInterval` sets the largest permissible gap for a passing whole-run verdict. Missing coverage makes the case inconclusive when no violation was observed. An observed violation still fails the case. For an uncoupled physical case, `--trace-points N` requests a grid size. Without an authored interval or a CLI override, Run42 uses 200 grid points plus stimulus boundaries.
+Run42 0.2 removes the WebAssembly guest and Renode backend. Remove a
+`"wasm": null` placeholder from a SysML-only driver. For a firmware driver,
+supply an `elf` section with a compatible Cortex-M ELF and a LabWired system
+manifest. Convert a Renode driver to `labwired` and update its board manifest
+and bindings as needed.
 
-Use `--trace-dir DIR` to record case signals and plots. Use `--junit FILE` to export a CI report alongside the verdict JSON. A failed assertion becomes a failure, an inconclusive case or execution error becomes an error, and `not_run` becomes skipped.
+Run42 installs the pinned host on first use on Linux and Windows x64. See
+[the firmware examples](examples.md#firmware-in-the-loop) and
+[offline host installation](cli.md#extensions-install).

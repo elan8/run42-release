@@ -7,7 +7,8 @@ The [example workspaces](../examples/README.md) are included in platform package
 | `examples/domain-rc-circuit` | `DomainRc::Circuit` | 5 V RC charging, τ = 1 s; SysML only, using supplied library parts |
 | `examples/electrical` | `RcCharging::Circuit` | The same RC charging equation using local Modelica classes; authored verification case and Doc42 report |
 | `examples/mechanical` | `Oscillator::Oscillator` | 1 kg damped oscillator, x(0) = 0.1 m, ω₀ = 10 rad/s, ζ = 0.2; local Modelica classes |
-| `examples/bldc` | `BldcDrive::*` | A brushless DC motor and flywheel under WebAssembly firmware: field-oriented control and block commutation compared on the same load |
+| `examples/bldc` | `BldcDrive::*` | Cortex-M firmware on LabWired controls a brushless DC motor and flywheel with field-oriented control or block commutation |
+| `examples/hotend` | `Hotend::Rig` | Cortex-M firmware on LabWired regulates a 3D-printer hotend assembled from four thermal library components |
 
 ```sh
 run42 run examples/mechanical --root Oscillator::Oscillator --t-end 3s --out oscillator
@@ -26,22 +27,31 @@ while they are migrated to domain-library parts.
 
 ## Firmware in the loop
 
-`examples/bldc` ships with its firmware built for WebAssembly (`foc.wasm`,
-`block.wasm`), which is [deprecated](supported-scope.md#deprecated). Each execution file wires one firmware variant to the motor:
+`examples/bldc` ships with its prebuilt Cortex-M firmware (`foc.elf` and
+`block.elf`). Each execution file wires one firmware variant to the motor.
 
 ```sh
-run42 verify examples/bldc --driver examples/bldc/foc.json --out foc-verdicts.json --trace-dir foc-traces
-run42 verify examples/bldc --driver examples/bldc/block.json --out block-verdicts.json --trace-dir block-traces
+run42 verify examples/bldc --driver examples/bldc/foc-elf.json --out foc-verdicts.json --trace-dir foc-traces
+run42 verify examples/bldc --driver examples/bldc/block-elf.json --out block-verdicts.json --trace-dir block-traces
 ```
 
 Every 100 µs the firmware reads the phase currents and rotor angle and sets the
 three duty cycles. The case asserts the speed, its overshoot and the torque
 ripple at 0.3 s; block commutation is expected to fail the torque-ripple
-requirement. The trace directories hold the recorded signals and a plot. The
-`*-elf.json` files run Cortex-M builds of the same firmware on an emulated MCU,
-a preview that needs a host from
-[run42-extensions](https://github.com/elan8/run42-extensions).
-See `examples/bldc/README.md` in the package.
+requirement. The trace directories hold the recorded signals and a plot.
+On Linux and Windows x64, the first firmware run installs the pinned LabWired
+host. See [offline installation](cli.md#extensions-install) or the
+`examples/bldc/README.md` in the package.
+
+The hotend scenario samples the block temperature every 50 ms for 80 s. The
+nominal firmware passes the warm-up, overshoot and settling assertions. The
+second command exits unsuccessfully and records a transient overshoot even
+though the block returns to the allowed range before the run ends.
+
+```sh
+run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend/nominal.json --out nominal.json
+run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend/overshoot.json --out overshoot.json
+```
 
 ## Report verification with Doc42
 

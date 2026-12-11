@@ -5,11 +5,13 @@ package DomainRc {
      * so the capacitor voltage is v(t) = 5 V · (1 − e^(−t / 1 s)).
      *
      * A Run42 release includes the domain library, so
-     *   run42 run examples/domain-rc-circuit --root DomainRc::Circuit --t-end 5s
+     *   run42 run examples/domain-rc-circuit --scenario DomainRc::charge
      * needs no library path.
      */
 
     private import Elan8::Electronics::Components::*;
+    private import Elan8::PhysicalModeling::*;
+    private import ISQ::ElectricPotentialValue;
     private import SI::*;
 
     part def Circuit {
@@ -28,5 +30,13 @@ package DomainRc {
         connect resistor.terminal2 to capacitor.terminal1;
         connect capacitor.terminal2 to ground.terminal;
         connect supply.terminal2 to ground.terminal;
+    }
+
+    analysis def charge :> SimulationScenario {
+        subject circuit : Circuit :>> simulatedSystem;
+        attribute :>> stopTime = 5 [s];
+        attribute :>> outputInterval = 0.025 [s];
+        out capacitorVoltage : ElectricPotentialValue;
+        @ExternalVariable about capacitorVoltage { variableName = "capacitor.v"; }
     }
 }

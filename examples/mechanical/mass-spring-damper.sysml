@@ -26,6 +26,8 @@ package Oscillator {
     private import SI::*;
     private import PhysicalModeling::*;
     private import Verification::*;
+    private import VerificationCases::PassIf;
+    private import VerificationCases::VerdictKind;
 
     port def Flange;
 
@@ -83,8 +85,10 @@ package Oscillator {
         subject oscillator : Oscillator;
         objective { verify settlesInThreeSeconds; }
         action release { accept after 3 [s]; }
-        assert constraint {
-            oscillator.displacement <= 0.001 [m] and oscillator.displacement >= -0.001 [m]
+        then action evaluate {
+            out verdict : VerdictKind = PassIf(
+                oscillator.displacement <= 0.001 [m] and oscillator.displacement >= -0.001 [m]);
         }
+        return verdict : VerdictKind = evaluate.verdict;
     }
 }
