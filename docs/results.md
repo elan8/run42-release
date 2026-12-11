@@ -33,6 +33,8 @@ component's initialization assumptions.
 
 ## Verdicts
 
+Run42 0.2 changes when assertions are evaluated. See the [whole-run verification preview](verification-0.2.md) for the new semantics and the end-time migration pattern.
+
 `run42 verify` writes one record per case:
 
 | Verdict | Meaning |
