@@ -8,6 +8,7 @@ The [example workspaces](../examples/README.md) are included in platform package
 | `examples/electrical` | `RcCharging::Circuit` | The same RC charging equation using local Modelica classes; authored verification case and Doc42 report |
 | `examples/mechanical` | `Oscillator::Oscillator` | 1 kg damped oscillator, x(0) = 0.1 m, ω₀ = 10 rad/s, ζ = 0.2; local Modelica classes |
 | `examples/bldc` | `BldcDrive::*` | Cortex-M firmware on LabWired controls a brushless DC motor and flywheel with field-oriented control or block commutation |
+| `examples/hotend` | `Hotend::Rig` | Cortex-M firmware on LabWired regulates a 3D-printer hotend assembled from four thermal library components |
 
 ```sh
 run42 run examples/mechanical --root Oscillator::Oscillator --t-end 3s --out oscillator
@@ -41,6 +42,16 @@ requirement. The trace directories hold the recorded signals and a plot.
 On Linux and Windows x64, the first firmware run installs the pinned LabWired
 host. See [offline installation](cli.md#extensions-install) or the
 `examples/bldc/README.md` in the package.
+
+The hotend scenario samples the block temperature every 50 ms for 80 s. The
+nominal firmware passes the warm-up, overshoot and settling assertions. The
+second command exits unsuccessfully and records a transient overshoot even
+though the block returns to the allowed range before the run ends.
+
+```sh
+run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend/nominal.json --out nominal.json
+run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend/overshoot.json --out overshoot.json
+```
 
 ## Report verification with Doc42
 
