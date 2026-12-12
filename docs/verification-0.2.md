@@ -34,6 +34,11 @@ supply an `elf` section with a compatible Cortex-M ELF and a LabWired system
 manifest. Convert a Renode driver to `labwired` and update its board manifest
 and bindings as needed.
 
+Optionally, move the wiring into the model: the `Run42Controller` metadata
+lets a `SimulationScenario` carry the firmware, pads and observations, so
+`run42 verify MODEL --scenario NAME` needs no execution file. See
+[firmware wiring in the model](examples.md#firmware-wiring-in-the-model).
+
 Run42 installs the pinned host on first use on Linux and Windows x64. See
 [the firmware examples](examples.md#firmware-in-the-loop) and
 [offline host installation](cli.md#extensions-install).
