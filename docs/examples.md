@@ -30,7 +30,7 @@ while they are migrated to domain-library parts.
 `examples/bldc` ships with its prebuilt Cortex-M firmware (`foc.elf` and
 `block.elf`). The model wires the firmware to the motor with `Run42Controller`
 metadata: each scenario selects its firmware and motor and shares the pad and
-register mappings.
+register mappings. With 0.2.0, use the execution files below.
 
 ```sh
 run42 verify examples/bldc --scenario BldcDrive::fieldOriented --out foc-verdicts.json --trace-dir foc-traces
@@ -62,7 +62,7 @@ run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend
 
 ### Firmware wiring in the model
 
-The `Run42Controller` metadata in the Run42 library describes how firmware
+Since 0.2.1, the `Run42Controller` metadata in the Run42 library describes how firmware
 connects to the plant. `@LabWiredFirmware` names the scenario, the controller
 state, the verification case, the ELF, the board manifest and the sample period.
 `@AnalogPadInput` maps a scenario output to an analog pad,

@@ -43,7 +43,7 @@ defaults to `verdicts.json`.
 
 | Option | Meaning | Default |
 | --- | --- | --- |
-| `--case` | Qualified name of the one test case to run; the others are not run or reported | All test cases |
+| `--case` | Qualified name of the one test case to run; the others are not run or reported. Since 0.2.1 | All test cases |
 | `--driver` | Execution file for one case with its plant, bindings and optional LabWired firmware. Repeat it once per case | None |
 | `--scenario` | `SimulationScenario` for the physical cases, including coupled cases. When the scenario carries `@LabWiredFirmware` wiring, it also supplies the firmware execution | None |
 | `--out` | Where the verdict records are written | `verdicts.json` |
@@ -66,7 +66,7 @@ verify them all in one run, with every verdict in one file:
 run42 verify model --driver warms-up.json --driver holds.json --out verdicts.json
 ```
 
-A scenario can carry the firmware wiring in the model instead of an execution
+Since 0.2.1, a scenario can carry the firmware wiring in the model instead of an execution
 file, as `examples/bldc` and `examples/hotend` do:
 
 ```sh
@@ -114,7 +114,7 @@ to the offline machine and run `run42 extensions install --from <host-executable
 | `ELAN8_TOKEN` | API token for automation; overrides a saved login |
 | `RUMOCA` | Another compatible Rumoca executable instead of the packaged one |
 | `RUN42_CACHE_DIR` | Where Run42 caches Modelica class and assembly interfaces. Defaults to `~/.cache/run42`, or `%LOCALAPPDATA%\run42` on Windows. Deleting it is always safe |
-| `RUN42_JOBS` | How many Modelica class lookups a first run makes at once. Each needs about 1.5 GB for a Modelica Standard Library class. Defaults to at most four, fewer with fewer cores or, on Linux, less available memory |
+| `RUN42_JOBS` | Since 0.2.1: how many Modelica class lookups a first run makes at once. Each needs about 1.5 GB for a Modelica Standard Library class. Defaults to at most four, fewer with fewer cores or, on Linux, less available memory |
 | `RUN42_DATA_DIR` | Override the Run42 data directory for the installed LabWired host |
 | `RUN42_ELF_HOST` | Select a local LabWired host executable |
 

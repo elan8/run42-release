@@ -1,6 +1,6 @@
 # Run your first SysML simulation
 
-Simulate SysML v2 models and verify their requirements with **Run42 0.2.0**.
+Simulate SysML v2 models and verify their requirements with **Run42 0.2.1**.
 The package includes the solver and libraries for Linux x64 and Windows x64.
 Choose the documentation version that matches your installation.
 
@@ -25,7 +25,7 @@ verification. If a command fails, start with [troubleshooting](troubleshooting.m
 
 | Component | Baseline |
 | --- | --- |
-| Run42 | 0.2.0 |
+| Run42 | 0.2.1 |
 | Rumoca | 0.11.1, bundled as a separate executable |
 | Modelica Standard Library | 4.1.0, bundled |
 | SysML standard library | 2026-04, bundled |
