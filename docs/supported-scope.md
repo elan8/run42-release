@@ -9,7 +9,7 @@ settings, initialization and approximation details.
 | Physical simulation | Scalar assemblies of explicitly bound Modelica components; authored scalar parameters and constant Real inputs |
 | Component libraries | The Elan8 domain library 0.11.0, whose electrical, thermal, translational, rotational and drivetrain parts are bound to the Modelica Standard Library 4.1.0 or the Elan8 Modelica package; your own Modelica classes as an advanced path |
 | Behaviour | SysML state machines with one level of states |
-| Firmware in the loop | Cortex-M firmware (ELF) on LabWired's microcontroller models. On Linux and Windows x64, Run42 installs its pinned LabWired host on first use |
+| Firmware in the loop | Cortex-M firmware (ELF) on LabWired's microcontroller models, wired in the model with `Run42Controller` metadata (analog pads, firmware symbols and registers) or with an execution file (also digital pins). On Linux and Windows x64, Run42 installs its pinned LabWired host on first use |
 | Coupling | Sampled coupling at discrete events and requested observations; no continuous crossing-time error bound |
 | Verification (beta) | Authored assertions evaluated across recorded observations; one execution file per coupled case; physical stimuli can wait and return an explicit end-time verdict |
 | Initial values | Authored component-state values (`:=`) become fixed Modelica starts with unit conversion; class initialization applies to other states |
@@ -31,8 +31,11 @@ Current limits:
   A guard on a plant value is evaluated at coordination boundaries, so a
   threshold transition can occur after the continuous crossing; give the state a
   periodic `accept after` to sample it.
-- No array or non-scalar SysML occurrences, array or non-Real Modelica inputs,
-  or general FMI integration.
+- No array or non-scalar SysML occurrences or general FMI integration. Fixed-size
+  one-dimensional Real parameters, array connectors and element-wise rank-one Real
+  inputs of Modelica classes can be bound.
+- The execution file setting `"physical_backend": "native-ir"`, and the
+  `run42 ir` commands, are experimental and outside this supported scope.
 - Physical verification stimuli only wait. Quantity comparisons currently
   need the Modelica variable's unit spelling.
 - Avoid connection-end part names `source` and `target`; those words refer to

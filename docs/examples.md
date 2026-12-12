@@ -28,12 +28,17 @@ while they are migrated to domain-library parts.
 ## Firmware in the loop
 
 `examples/bldc` ships with its prebuilt Cortex-M firmware (`foc.elf` and
-`block.elf`). Each execution file wires one firmware variant to the motor.
+`block.elf`). The model wires the firmware to the motor with `Run42Controller`
+metadata: each scenario selects its firmware and motor and shares the pad and
+register mappings.
 
 ```sh
-run42 verify examples/bldc --driver examples/bldc/foc-elf.json --out foc-verdicts.json --trace-dir foc-traces
-run42 verify examples/bldc --driver examples/bldc/block-elf.json --out block-verdicts.json --trace-dir block-traces
+run42 verify examples/bldc --scenario BldcDrive::fieldOriented --out foc-verdicts.json --trace-dir foc-traces
+run42 verify examples/bldc --scenario BldcDrive::blockCommutation --out block-verdicts.json --trace-dir block-traces
 ```
+
+The execution files `foc-elf.json` and `block-elf.json` describe the same wiring
+and remain available through `--driver`.
 
 Every 100 µs the firmware reads the phase currents and rotor angle and sets the
 three duty cycles. The case asserts the speed, its overshoot and the torque
@@ -43,15 +48,29 @@ On Linux and Windows x64, the first firmware run installs the pinned LabWired
 host. See [offline installation](cli.md#extensions-install) or the
 `examples/bldc/README.md` in the package.
 
-The hotend scenario samples the block temperature every 50 ms for 80 s. The
-nominal firmware passes the warm-up, overshoot and settling assertions. The
-second command exits unsuccessfully and records a transient overshoot even
-though the block returns to the allowed range before the run ends.
+The hotend scenario samples the block temperature every 50 ms for 80 s and
+carries the nominal firmware's wiring in the model. The nominal firmware passes
+the warm-up, overshoot and settling assertions. The second command selects the
+alternate firmware with an execution file. It exits unsuccessfully and records a
+transient overshoot even though the block returns to the allowed range before
+the run ends.
 
 ```sh
-run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend/nominal.json --out nominal.json
+run42 verify examples/hotend --scenario Hotend::heating --out nominal.json
 run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend/overshoot.json --out overshoot.json
 ```
+
+### Firmware wiring in the model
+
+The `Run42Controller` metadata in the Run42 library describes how firmware
+connects to the plant. `@LabWiredFirmware` names the scenario, the controller
+state, the verification case, the ELF, the board manifest and the sample period.
+`@AnalogPadInput` maps a scenario output to an analog pad,
+`@FloatSymbolOutput` and `@RegisterOutput` read the firmware's results into
+controller attributes, and `@PlantObservation` binds a controller attribute to
+a plant variable. See `examples/hotend/hotend.sysml` for a complete example. To
+see the metadata in an editor, add the installation's `run42-library` directory
+to its library paths. Digital pins are currently wired with an execution file.
 
 ## Report verification with Doc42
 

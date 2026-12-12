@@ -7,8 +7,9 @@ run42 run MODEL [LIBRARY ...] (--scenario NAME | --root QUALIFIED_PART --t-end D
 ```
 
 Select a part definition and simulate its bound physical assembly. Additional
-paths supply project libraries; the installed Elan8 domain library is included
-automatically unless a supplied library already provides it.
+paths supply project libraries. The installed Elan8 domain library and the Run42
+library (`run42-library`, with the `Run42Controller` metadata for firmware wiring)
+are included automatically unless a supplied library already provides them.
 
 | Option | Meaning | Default |
 | --- | --- | --- |
@@ -34,7 +35,7 @@ values. Run42 reports conflicts and records the source of each setting in
 ## verify
 
 ```sh
-run42 verify MODEL [LIBRARY ...] [--scenario NAME] [--driver FILE ...] [--out FILE] [--trace-dir DIRECTORY] [--junit FILE]
+run42 verify MODEL [LIBRARY ...] [--case NAME] [--scenario NAME] [--driver FILE ...] [--out FILE] [--trace-dir DIRECTORY] [--junit FILE]
 ```
 
 **Beta.** Run authored test cases and evaluate their assertions. The output
@@ -42,8 +43,9 @@ defaults to `verdicts.json`.
 
 | Option | Meaning | Default |
 | --- | --- | --- |
+| `--case` | Qualified name of the one test case to run; the others are not run or reported | All test cases |
 | `--driver` | Execution file for one case with its plant, bindings and optional LabWired firmware. Repeat it once per case | None |
-| `--scenario` | `SimulationScenario` for the physical cases, including coupled cases | None |
+| `--scenario` | `SimulationScenario` for the physical cases, including coupled cases. When the scenario carries `@LabWiredFirmware` wiring, it also supplies the firmware execution | None |
 | `--out` | Where the verdict records are written | `verdicts.json` |
 | `--junit` | Write the verdicts to a JUnit XML file as well | None |
 | `--trace-dir` | Directory for each case's recorded signals (`<case>.csv`) and plot (`<case>.svg`) | None |
@@ -63,6 +65,21 @@ verify them all in one run, with every verdict in one file:
 ```sh
 run42 verify model --driver warms-up.json --driver holds.json --out verdicts.json
 ```
+
+A scenario can carry the firmware wiring in the model instead of an execution
+file, as `examples/bldc` and `examples/hotend` do:
+
+```sh
+run42 verify examples/hotend --scenario Hotend::heating --out nominal.json
+```
+
+The verdict records SysML as the source of the execution configuration. Any
+`--driver` replaces the authored wiring. With `--case`, an execution file or an
+authored scenario must select that case; otherwise the command stops before
+running anything.
+
+A case whose firmware wiring is authored in the model is recorded as `not_run`
+when no scenario or execution file selects it.
 
 Once any `--driver` is given, a state-machine case that no execution file
 selects is recorded as `not_run` instead of running without its plant, and the
@@ -96,7 +113,8 @@ to the offline machine and run `run42 extensions install --from <host-executable
 | --- | --- |
 | `ELAN8_TOKEN` | API token for automation; overrides a saved login |
 | `RUMOCA` | Another compatible Rumoca executable instead of the packaged one |
-| `RUN42_CACHE_DIR` | Where Run42 caches Modelica class interfaces. Defaults to `~/.cache/run42`, or `%LOCALAPPDATA%\run42` on Windows. Deleting it is always safe |
+| `RUN42_CACHE_DIR` | Where Run42 caches Modelica class and assembly interfaces. Defaults to `~/.cache/run42`, or `%LOCALAPPDATA%\run42` on Windows. Deleting it is always safe |
+| `RUN42_JOBS` | How many Modelica class lookups a first run makes at once. Each needs about 1.5 GB for a Modelica Standard Library class. Defaults to at most four, fewer with fewer cores or, on Linux, less available memory |
 | `RUN42_DATA_DIR` | Override the Run42 data directory for the installed LabWired host |
 | `RUN42_ELF_HOST` | Select a local LabWired host executable |
 
