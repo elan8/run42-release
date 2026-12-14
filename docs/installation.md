@@ -1,7 +1,7 @@
 # Installation
 
 Download the archive for your platform and `SHA256SUMS.txt` from the
-[Run42 0.2.1 release](https://github.com/elan8/run42-release/releases/tag/v0.2.1). The instructions
+[Run42 0.3.0 release](https://github.com/elan8/run42-release/releases/tag/v0.3.0). The instructions
 below apply to those complete packages.
 
 | Platform | Archive name | Runtime |
@@ -36,7 +36,7 @@ Keep `engines/`, `modelica/`, `sysml-stdlib/`, `domain-library/`, `licenses/` an
 the notices beside the executable. Move the whole directory when relocating it.
 Add that directory to PATH to use `run42` from any workspace. Rust, Python and
 a separate Rumoca installation are not needed: the package's `engines/` directory
-holds the Rumoca 0.11.1 executable that Run42 starts.
+holds the Rumoca 0.11.1 executable that Run42 starts to compile Modelica.
 
 Then [log in](authentication.md) and [run the first example](getting-started.md).
 On the first firmware run, Run42 downloads and verifies its pinned LabWired

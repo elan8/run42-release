@@ -21,7 +21,8 @@ consequence.
 | A case returns error | Read its diagnostic and evidence. Unsupported execution and missing observations are not failed assertions or successful verification. |
 | Engine fails or initialization is inconsistent | Retain the diagnostic, run settings and model. Do not loosen tolerances or invent starts just to obtain a plausible result. |
 | The engine is missing | Restore `engines/` from the archive. `RUMOCA`, when set, must name a compatible Rumoca 0.11.1 executable. |
-| The first run is slow | Run42 reads each Modelica class's interface from the engine on first use and caches it; later runs are faster. |
+| The first run is slow | Run42 compiles each Modelica class and the assembly on first use and caches them; later runs of an unchanged model compile nothing. |
+| `native physical IR: unsupported Rumoca DAE features: structured array or loop equations` | The native solver does not support structured Modelica array and loop equations yet, for example in MSL `Polyphase` or `Translational.Sources.Move`. Run the model with `--physical-backend rumoca`. |
 
 When reporting a problem, include `run42 --version`, the command and settings,
 the diagnostic text and a minimal model you can share. Remove tokens and

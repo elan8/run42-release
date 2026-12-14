@@ -1,6 +1,6 @@
 # Run your first SysML simulation
 
-Simulate SysML v2 models and verify their requirements with **Run42 0.2.1**.
+Simulate SysML v2 models and verify their requirements with **Run42 0.3.0**.
 The package includes the solver and libraries for Linux x64 and Windows x64.
 Choose the documentation version that matches your installation.
 
@@ -25,11 +25,11 @@ verification. If a command fails, start with [troubleshooting](troubleshooting.m
 
 | Component | Baseline |
 | --- | --- |
-| Run42 | 0.2.1 |
-| Rumoca | 0.11.1, bundled as a separate executable |
+| Run42 | 0.3.0 |
+| Rumoca | 0.11.1, bundled as a separate executable that compiles Modelica |
 | Modelica Standard Library | 4.1.0, bundled |
 | SysML standard library | 2026-04, bundled |
-| Elan8 domain library | 0.11.0, bundled |
+| Elan8 domain library | 0.12.1, bundled |
 | Authentication | API token (`ELAN8_TOKEN` or `run42 login`) |
 | Platforms | Windows x64 and Linux x64 (glibc 2.35 or later) |
 
@@ -37,8 +37,9 @@ Models and results stay local. Internet access is required to obtain and refresh
 licenses and to download the LabWired host on first use. The host can also be
 [installed offline](cli.md#extensions-install).
 
-## Upgrade from 0.1.1
+## Upgrade from 0.2
 
-Case assertions now apply at every recorded observation. Firmware runs use
-LabWired. See the [upgrade guide](verification-0.2.md) for the `PassIf` pattern
-and driver migration.
+Run42 0.3 simulates plants with its own solver, and firmware wiring uses the
+domain library's controller vocabulary. See [Upgrade to 0.3](upgrade-0.3.md).
+Upgrading from 0.1.1? Read the [0.2 upgrade guide](verification-0.2.md) first.
+The [0.2.1 guide](0.2.1/index.md) stays available.
