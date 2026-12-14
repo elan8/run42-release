@@ -29,9 +29,9 @@ tolerances, initial inputs, omitted connections and the Modelica parameters
 left at their class defaults. Keep it with the CSV. See [results](results.md)
 before relying on a trajectory.
 
-The first run of a model built from library parts takes longer, about 15 seconds
-for this circuit, because Run42 reads each Modelica class's interface from the
-engine. It caches those interfaces, so later runs take about half as long.
+The first run of a model built from library parts takes longer, because Run42
+compiles the Modelica classes with Rumoca. It caches the class interfaces and
+the compiled assembly, so a rerun of an unchanged model compiles nothing.
 
 If the model has a mistake, Run42 first prints the problems it found in your
 files, with file, line and column, then says what to change. See

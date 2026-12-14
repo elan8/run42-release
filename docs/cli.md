@@ -23,6 +23,7 @@ are included automatically unless a supplied library already provides them.
 | `--out` | Output stem for `.csv` and `.run.json` | `run42-out` |
 | `--stdlib` | Explicit SysML standard-library directory | Installed library, or `SPEC42_STDLIB_ROOT` |
 | `--driver` | Execution file binding a SysML state machine or LabWired firmware to the plant | None |
+| `--physical-backend` | `native` (Run42's DiffSol solver) or `rumoca` (deprecated Rumoca simulation). Since 0.3.0 | Scenario metadata, then execution file, then `native` |
 
 ```sh
 run42 run examples/domain-rc-circuit --scenario DomainRc::charge --out rc
@@ -44,8 +45,9 @@ defaults to `verdicts.json`.
 | Option | Meaning | Default |
 | --- | --- | --- |
 | `--case` | Qualified name of the one test case to run; the others are not run or reported. Since 0.2.1 | All test cases |
+| `--physical-backend` | `native` or `rumoca` for every case in the run. Since 0.3.0 | Scenario metadata, then execution file, then `native` |
 | `--driver` | Execution file for one case with its plant, bindings and optional LabWired firmware. Repeat it once per case | None |
-| `--scenario` | `SimulationScenario` for the physical cases, including coupled cases. When the scenario carries `@LabWiredFirmware` wiring, it also supplies the firmware execution | None |
+| `--scenario` | `SimulationScenario` for the physical cases, including coupled cases. When the scenario carries `@SampledController` and `@LabWiredFirmware` wiring, it also supplies the firmware execution | None |
 | `--out` | Where the verdict records are written | `verdicts.json` |
 | `--junit` | Write the verdicts to a JUnit XML file as well | None |
 | `--trace-dir` | Directory for each case's recorded signals (`<case>.csv`) and plot (`<case>.svg`) | None |
@@ -113,11 +115,18 @@ to the offline machine and run `run42 extensions install --from <host-executable
 | --- | --- |
 | `ELAN8_TOKEN` | API token for automation; overrides a saved login |
 | `RUMOCA` | Another compatible Rumoca executable instead of the packaged one |
-| `RUN42_CACHE_DIR` | Where Run42 caches Modelica class and assembly interfaces. Defaults to `~/.cache/run42`, or `%LOCALAPPDATA%\run42` on Windows. Deleting it is always safe |
-| `RUN42_JOBS` | Since 0.2.1: how many Modelica class lookups a first run makes at once. Each needs about 1.5 GB for a Modelica Standard Library class. Defaults to at most four, fewer with fewer cores or, on Linux, less available memory |
+| `RUN42_CACHE_DIR` | Where Run42 caches Modelica class and assembly interfaces and, since 0.3.0, compiled assemblies. Defaults to `~/.cache/run42`, or `%LOCALAPPDATA%\run42` on Windows. Deleting it is always safe |
+| `RUN42_JOBS` | Since 0.2.1: how many Modelica class lookups a first run makes at once. Each needs about 1.5 GB for a Modelica Standard Library class. Defaults to at most four, fewer with fewer cores or, on Linux, less available memory. Since 0.3.0 the limit is shared by all `run42` processes using the same cache directory |
 | `RUN42_DATA_DIR` | Override the Run42 data directory for the installed LabWired host |
 | `RUN42_ELF_HOST` | Select a local LabWired host executable |
 
-Run42 runs Rumoca as a separate process, with startup and reply timeouts. The
-run record, rather than `--version`, identifies the engine a particular
+Run42 runs Rumoca as a separate process, with startup and reply timeouts, to
+compile the Modelica. Since 0.3.0 Run42 simulates the compiled plant with its
+own DiffSol solver. `--physical-backend rumoca` uses Rumoca's simulation
+instead: it is deprecated, remains available during the 0.3 series, and prints
+one warning per command. A scenario can also choose the backend with
+`@Run42Simulation::PhysicalBackend about scenarioName { backend = "rumoca"; }`
+from the Run42 library, and an execution file with `"physical_backend"`. The
+command-line option wins over the scenario, and the scenario over the file.
+The run record, rather than `--version`, identifies the engine a particular
 simulation actually used.

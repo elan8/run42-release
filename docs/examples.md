@@ -62,15 +62,40 @@ run42 verify examples/hotend --scenario Hotend::heating --driver examples/hotend
 
 ### Firmware wiring in the model
 
-Since 0.2.1, the `Run42Controller` metadata in the Run42 library describes how firmware
-connects to the plant. `@LabWiredFirmware` names the scenario, the controller
-state, the verification case, the ELF, the board manifest and the sample period.
-`@AnalogPadInput` maps a scenario output to an analog pad,
-`@FloatSymbolOutput` and `@RegisterOutput` read the firmware's results into
-controller attributes, and `@PlantObservation` binds a controller attribute to
-a plant variable. See `examples/hotend/hotend.sysml` for a complete example. To
-see the metadata in an editor, add the installation's `run42-library` directory
-to its library paths. Digital pins are currently wired with an execution file.
+Since 0.3.0, the domain library's `PhysicalModeling` package declares the
+controller interface. `@SampledController` names the scenario, the controller
+state and the verification case, and sets the sample period. `@ControllerInput`
+and `@ControllerOutput` declare each signal the controller reads or drives,
+with an optional unit written as a reference such as `unit = K;`.
+
+The `Run42Controller` metadata in the Run42 library then maps that interface
+to LabWired. `@LabWiredFirmware` names the scenario and controller state, the
+ELF and the board manifest. `@AnalogPadInput` and `@DigitalPinInput` feed a
+scenario output to an analog pad or a digital input pin. A digital pin is high
+at or above its `threshold`, a quantity such as `1.65 [V]`.
+`@FloatSymbolOutput`, `@IntegerSymbolOutput`, `@RegisterOutput` and
+`@DigitalPinOutput` read the firmware's results into controller attributes.
+`@PlantObservation` binds a controller attribute to a plant variable.
+
+```sysml
+@SampledController about heating, Controller::logic, temperatureTest { samplePeriod = 0.05 [s]; }
+@LabWiredFirmware about heating, Controller::logic {
+    imagePath = "nominal.elf";
+    boardPath = "board.yaml";
+    peripheralCycles = 16;
+}
+@ControllerInput about heating, heating::blockTemperature { unit = K; }
+@AnalogPadInput about heating, heating::blockTemperature {
+    padName = "PA0";
+    millivoltsPerUnit = 10.0;
+    offsetMillivolts = -2000.0;
+}
+```
+
+See `examples/hotend/hotend.sysml` in the release package for the complete
+model. To see the Run42 metadata in an editor, add the installation's
+`run42-library` directory to its library paths. Models written for 0.2 need the
+changes in [Upgrade to 0.3](upgrade-0.3.md).
 
 ## Report verification with Doc42
 
