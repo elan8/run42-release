@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 const docs = resolve(root, 'docs');
-export const release = '0.3.0';
+export const release = '0.3.1';
 export const archives = readdirSync(docs, { withFileTypes: true })
   .filter(entry => entry.isDirectory() && /^\d+\.\d+\.\d+$/.test(entry.name))
   .map(entry => entry.name);
