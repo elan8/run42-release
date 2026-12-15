@@ -97,6 +97,11 @@ model. To see the Run42 metadata in an editor, add the installation's
 `run42-library` directory to its library paths. Models written for 0.2 need the
 changes in [Upgrade to 0.3](upgrade-0.3.md).
 
+At each control tick the firmware reads its sensors as the plant is at that instant, and its outputs drive the
+plant for the rest of the tick, as on a board whose handler samples and writes at the tick. Since 0.3.1 the
+firmware's clock and the plant's agree; in 0.3.0 the firmware ran one tick behind, so results of firmware cases
+differ slightly between the two.
+
 ## Report verification with Doc42
 
 With a Doc42 version supporting Run42 verdict evidence:
