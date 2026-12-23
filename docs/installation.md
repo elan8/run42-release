@@ -1,7 +1,7 @@
 # Installation
 
 Download the archive for your platform and `SHA256SUMS.txt` from the
-[Run42 0.3.1 release](https://github.com/elan8/run42-release/releases/tag/v0.3.1). The instructions
+[Run42 0.4.0 release](https://github.com/elan8/run42-release/releases/tag/v0.4.0). The instructions
 below apply to those complete packages.
 
 | Platform | Archive name | Runtime |

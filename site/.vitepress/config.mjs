@@ -7,7 +7,7 @@ const base = process.env.DOCS_BASE || '/run42-release/';
 const repo = 'elan8/run42-release';
 const groups = [
   { text: 'Start here', pages: { index: 'Overview', installation: 'Installation', authentication: 'Accounts and API tokens', 'getting-started': 'Your first simulation' } },
-  { text: 'Use Run42', pages: { examples: 'Examples', results: 'Results and verification', 'upgrade-0.3': 'Upgrade to 0.3', 'verification-0.2': 'Upgrade to 0.2' } },
+  { text: 'Use Run42', pages: { examples: 'Examples', 'cadlo-controllers': 'Controllers in Cadlo', results: 'Results and verification', 'upgrade-0.4': 'Upgrade to 0.4', 'upgrade-0.3': 'Upgrade to 0.3', 'verification-0.2': 'Upgrade to 0.2' } },
   { text: 'Automate', pages: { cli: 'CLI reference' } },
   { text: 'Help and reference', pages: { 'supported-scope': 'Supported scope', troubleshooting: 'Troubleshooting' } }
 ];

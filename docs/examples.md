@@ -7,8 +7,8 @@ The [example workspaces](../examples/README.md) are included in platform package
 | `examples/domain-rc-circuit` | `DomainRc::Circuit` | 5 V RC charging, τ = 1 s; SysML only, using supplied library parts |
 | `examples/electrical` | `RcCharging::Circuit` | The same RC charging equation using local Modelica classes; authored verification case and Doc42 report |
 | `examples/mechanical` | `Oscillator::Oscillator` | 1 kg damped oscillator, x(0) = 0.1 m, ω₀ = 10 rad/s, ζ = 0.2; local Modelica classes |
-| `examples/bldc` | `BldcDrive::*` | Cortex-M firmware on LabWired controls a brushless DC motor and flywheel with field-oriented control or block commutation |
-| `examples/hotend` | `Hotend::Rig` | Cortex-M firmware on LabWired regulates a 3D-printer hotend assembled from four thermal library components |
+| `examples/bldc` | `BldcDrive::*` | Cortex-M firmware on LabWired controls a brushless DC motor and flywheel with field-oriented control or block commutation. `BldcDrive::fieldOrientedCadlo` and `BldcDrive::blockCommutationCadlo` run the same case with Cadlo controllers |
+| `examples/hotend` | `Hotend::Rig` | Cortex-M firmware on LabWired regulates a 3D-printer hotend assembled from four thermal library components. `Hotend::heatingCadlo` runs the same case with a Cadlo controller |
 
 ```sh
 run42 run examples/mechanical --root Oscillator::Oscillator --t-end 3s --out oscillator
@@ -101,6 +101,9 @@ At each control tick the firmware reads its sensors as the plant is at that inst
 plant for the rest of the tick, as on a board whose handler samples and writes at the tick. Since 0.3.1 the
 firmware's clock and the plant's agree; in 0.3.0 the firmware ran one tick behind, so results of firmware cases
 differ slightly between the two.
+
+The same cases also run with the controller written in Cadlo instead of firmware; see
+[Controllers in Cadlo](cadlo-controllers.md).
 
 ## Report verification with Doc42
 

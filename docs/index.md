@@ -1,6 +1,6 @@
 # Run your first SysML simulation
 
-Simulate SysML v2 models and verify their requirements with **Run42 0.3.1**.
+Simulate SysML v2 models and verify their requirements with **Run42 0.4.0**.
 The package includes the solver and libraries for Linux x64 and Windows x64.
 Choose the documentation version that matches your installation.
 
@@ -13,6 +13,7 @@ Choose the documentation version that matches your installation.
 ## Work with your models
 
 - [Examples](examples.md) covers physical, coupled and firmware-driven models.
+- [Controllers in Cadlo](cadlo-controllers.md) runs a controller written in Cadlo beside the plant, before it exists as firmware.
 - [Results and verification](results.md) explains trajectories, verdicts and sampling evidence.
 - [Supported scope](supported-scope.md) lists the model features Run42 executes.
 
@@ -25,8 +26,9 @@ verification. If a command fails, start with [troubleshooting](troubleshooting.m
 
 | Component | Baseline |
 | --- | --- |
-| Run42 | 0.3.1 |
+| Run42 | 0.4.0 |
 | Rumoca | 0.11.1, bundled as a separate executable that compiles Modelica |
+| Cadlo | 0.4.1, bundled as a separate executable that runs Cadlo controllers |
 | Modelica Standard Library | 4.1.0, bundled |
 | SysML standard library | 2026-04, bundled |
 | Elan8 domain library | 0.12.1, bundled |
@@ -36,6 +38,11 @@ verification. If a command fails, start with [troubleshooting](troubleshooting.m
 Models and results stay local. Internet access is required to obtain and refresh
 licenses and to download the LabWired host on first use. The host can also be
 [installed offline](cli.md#extensions-install).
+
+## Upgrade from 0.3
+
+Models written for 0.3 run unchanged. See [Upgrade to 0.4](upgrade-0.4.md) for the solver change and the new
+[Cadlo controllers](cadlo-controllers.md). The [0.3.1 guide](0.3.1/index.md) stays available.
 
 ## Upgrade from 0.2
 
