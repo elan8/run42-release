@@ -1,6 +1,6 @@
 # Supported scope
 
-This statement describes what Run42 0.3 implements. It is not a claim of
+This statement describes what Run42 0.4 implements. It is not a claim of
 general SysML simulation or complete Modelica support. Read each run's recorded
 settings, initialization and approximation details.
 
@@ -10,6 +10,7 @@ settings, initialization and approximation details.
 | Component libraries | The Elan8 domain library 0.12.1, whose electrical, thermal, translational, rotational and drivetrain parts are bound to the Modelica Standard Library 4.1.0 or the Elan8 Modelica package; your own Modelica classes as an advanced path |
 | Behaviour | SysML state machines with one level of states |
 | Firmware in the loop | Cortex-M firmware (ELF) on LabWired's microcontroller models, wired in the model with the domain library's controller interface and `Run42Controller` metadata (analog pads, digital pins, firmware symbols and registers) or with an execution file. On Linux and Windows x64, Run42 installs its pinned LabWired host on first use |
+| Controllers in Cadlo | A Cadlo block run beside the plant by the bundled Cadlo executable, mapped in the model with `@CadloController`, `@CadloInput` and `@CadloOutput`. Ideal: no sampling quantisation, timer or computation time. Ports carry numbers: no boolean or enum ports, and sensor models are not applied to Cadlo inputs |
 | Coupling | Sampled coupling at discrete events and requested observations; no continuous crossing-time error bound |
 | Verification (beta) | Authored assertions evaluated across recorded observations; one execution file per coupled case; physical stimuli can wait and return an explicit end-time verdict |
 | Initial values | Authored component-state values (`:=`) become fixed Modelica starts with unit conversion; class initialization applies to other states |

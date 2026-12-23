@@ -117,6 +117,7 @@ to the offline machine and run `run42 extensions install --from <host-executable
 | `RUMOCA` | Another compatible Rumoca executable instead of the packaged one |
 | `RUN42_CACHE_DIR` | Where Run42 caches Modelica class and assembly interfaces and, since 0.3.0, compiled assemblies. Defaults to `~/.cache/run42`, or `%LOCALAPPDATA%\run42` on Windows. Deleting it is always safe |
 | `RUN42_JOBS` | Since 0.2.1: how many Modelica class lookups a first run makes at once. Each needs about 1.5 GB for a Modelica Standard Library class. Defaults to at most four, fewer with fewer cores or, on Linux, less available memory. Since 0.3.0 the limit is shared by all `run42` processes using the same cache directory |
+| `RUN42_CADLO` | Since 0.4.0: another Cadlo 0.4.1 or later executable instead of the packaged `engines/cadlo`. `PATH` is not searched |
 | `RUN42_DATA_DIR` | Override the Run42 data directory for the installed LabWired host |
 | `RUN42_ELF_HOST` | Select a local LabWired host executable |
 

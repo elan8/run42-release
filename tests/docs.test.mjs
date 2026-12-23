@@ -16,7 +16,7 @@ test('repository-relative guide links resolve before generation', () => {
 });
 
 test('the guides name the released version and no private implementation', () => {
-  const version = '0.3.1';
+  const version = '0.4.0';
   assert.match(readFileSync(resolve(root, 'docs/index.md'), 'utf8'), new RegExp(`Run42 ${version.replaceAll('.', '\\.')}`));
   assert.doesNotMatch(readFileSync(resolve(root, 'docs/installation.md'), 'utf8'), /No beta package is published yet/);
   for (const page of pages) {
@@ -36,4 +36,10 @@ test('the 0.2.1 archive links to the matching starter files', () => {
   assert.ok(pages.includes('0.2.1/index.md'));
   const gettingStarted = readFileSync(resolve(root, 'site/.generated/0.2.1/getting-started.md'), 'utf8');
   assert.match(gettingStarted, /run42-release\/tree\/v0\.2\.1\/examples\/domain-rc-circuit/);
+});
+
+test('the 0.3.1 archive links to the matching starter files', () => {
+  assert.ok(pages.includes('0.3.1/index.md'));
+  const gettingStarted = readFileSync(resolve(root, 'site/.generated/0.3.1/getting-started.md'), 'utf8');
+  assert.match(gettingStarted, /run42-release\/tree\/v0\.3\.1\/examples\/domain-rc-circuit/);
 });
