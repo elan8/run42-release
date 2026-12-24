@@ -8,6 +8,7 @@ The [example workspaces](../examples/README.md) are included in platform package
 | `examples/electrical` | `RcCharging::Circuit` | The same RC charging equation using local Modelica classes; authored verification case and Doc42 report |
 | `examples/mechanical` | `Oscillator::Oscillator` | 1 kg damped oscillator, x(0) = 0.1 m, ω₀ = 10 rad/s, ζ = 0.2; local Modelica classes |
 | `examples/bldc` | `BldcDrive::*` | Cortex-M firmware on LabWired controls a brushless DC motor and flywheel with field-oriented control or block commutation. `BldcDrive::fieldOrientedCadlo` and `BldcDrive::blockCommutationCadlo` run the same case with Cadlo controllers |
+| `examples/cart-pole` | `CartPole::*` | An unstable pendulum on a cart, balanced by a Cadlo controller that also swings it up from hanging rest; seven requirements and two controllers that must fail |
 | `examples/hotend` | `Hotend::Rig` | Cortex-M firmware on LabWired regulates a 3D-printer hotend assembled from four thermal library components. `Hotend::heatingCadlo` runs the same case with a Cadlo controller |
 
 ```sh
@@ -24,6 +25,25 @@ Start new models with library parts as in the domain RC example. A separate
 Modelica file is the advanced path for a new component type the supplied library
 does not provide. The electrical and mechanical examples retain local physics
 while they are migrated to domain-library parts.
+
+## Cart-pole: an unstable plant with a Cadlo controller
+
+`examples/cart-pole` is a starter to copy. The pole falls if left near upright; a sampled Cadlo controller swings it
+up from hanging rest and then balances it. Seven requirements (CP-001 to CP-007) limit the angle, the cart position
+and the force. Two controllers must fail, because a check that cannot fail proves nothing: with no force the pole
+falls, and the balance law alone cannot swing the pole up. From the unpacked package:
+
+```sh
+run42 verify examples/cart-pole --scenario CartPole::recoverCadlo --case CartPole::recoverTest --out recover.json --trace-dir recover
+run42 verify examples/cart-pole --scenario CartPole::swingUpCadlo --case CartPole::swingUpTest --out swing-up.json --trace-dir swing-up
+run42 verify examples/cart-pole --scenario CartPole::openLoopCadlo --case CartPole::recoverTest --out open-loop.json
+run42 verify examples/cart-pole --scenario CartPole::balanceOnlyCadlo --case CartPole::swingUpTest --out balance-only.json
+```
+
+The first two commands pass; the last two fail and exit unsuccessfully. `--case` keeps the other verification case
+from being reported `not_run`. The trace directories hold the recorded signals, a plot and a report plot with the
+limits drawn. The example's `README.md` explains the model and how to change the gains. The verdict files feed a
+[Doc42](https://elan8.github.io/doc42-release/) report (`examples/cart-pole/Report.sysml`).
 
 ## Firmware in the loop
 

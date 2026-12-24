@@ -18,8 +18,9 @@ It imports the supplied Elan8 electronics parts: a 5 V voltage source, a
 to Modelica; you do not write or download a matching Modelica model.
 
 The scenario supplies the circuit, stop time and output interval. The command
-writes `rc.csv` and `rc.run.json`. Plot `capacitor.v` against `t`
-in the CSV. For these component values, the analytic reference is
+writes `rc.csv`, `rc.run.json` and `rc.svg`. Open `rc.svg` to see the first six
+signals plotted over time; the CSV has all of them, so plot `capacitor.v` against `t`
+there for the voltage on its own. For these component values, the analytic reference is
 `v(t) = 5 (1 - exp(-t / 1 s)) V`, about 4.966 V at 5 s. That is the reference
 equation, not a substitute for executing the simulation. Numerical results
 depend on the recorded solver settings; the default run uses rtol and atol 1e-6.
@@ -31,7 +32,8 @@ before relying on a trajectory.
 
 The first run of a model built from library parts takes longer, because Run42
 compiles the Modelica classes with Rumoca. It caches the class interfaces and
-the compiled assembly, so a rerun of an unchanged model compiles nothing.
+the compiled assembly, so a rerun of an unchanged model compiles nothing and says that it loaded the
+plant from the cache.
 
 If the model has a mistake, Run42 first prints the problems it found in your
 files, with file, line and column, then says what to change. See

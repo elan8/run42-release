@@ -8,8 +8,8 @@ This public repository holds binary releases, examples and the
 [user guide](https://elan8.github.io/run42-release/). Run42 is proprietary
 software by [Elan8](https://www.elan8.com).
 
-**Run42 0.4.0** is available for Linux x64 and Windows x64 in the
-[v0.4.0 release](https://github.com/elan8/run42-release/releases/tag/v0.4.0).
+**Run42 0.5.0** is available for Linux x64 and Windows x64 in the
+[v0.5.0 release](https://github.com/elan8/run42-release/releases/tag/v0.5.0).
 Review the [supported scope](docs/supported-scope.md) and the
 [upgrade guide](docs/upgrade-0.3.md) for the native solver and the new firmware wiring.
 

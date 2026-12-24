@@ -1,6 +1,6 @@
 # Run your first SysML simulation
 
-Simulate SysML v2 models and verify their requirements with **Run42 0.4.0**.
+Simulate SysML v2 models and verify their requirements with **Run42 0.5.0**.
 The package includes the solver and libraries for Linux x64 and Windows x64.
 Choose the documentation version that matches your installation.
 
@@ -26,7 +26,7 @@ verification. If a command fails, start with [troubleshooting](troubleshooting.m
 
 | Component | Baseline |
 | --- | --- |
-| Run42 | 0.4.0 |
+| Run42 | 0.5.0 |
 | Rumoca | 0.11.1, bundled as a separate executable that compiles Modelica |
 | Cadlo | 0.4.1, bundled as a separate executable that runs Cadlo controllers |
 | Modelica Standard Library | 4.1.0, bundled |
@@ -38,6 +38,21 @@ verification. If a command fails, start with [troubleshooting](troubleshooting.m
 Models and results stay local. Internet access is required to obtain and refresh
 licenses and to download the LabWired host on first use. The host can also be
 [installed offline](cli.md#extensions-install).
+
+## What is new in 0.5
+
+- `run42 run` writes a plot beside its CSV (`<stem>.svg`), and verification writes a report plot that shows the limits
+  the case checks and the first violation.
+- A complete example to copy: [cart-pole](examples.md#cart-pole-an-unstable-plant-with-a-cadlo-controller), an
+  unstable pendulum on a cart with a Cadlo controller and verification cases that must pass and must fail.
+- Messages that say what to do: a missing or misspelt scenario lists the ones the workspace defines, and a Modelica
+  connector that nothing connects is reported.
+- Cadlo controllers can use boolean ports.
+- A licence request that cannot reach Elan8 is retried once.
+
+## Upgrade from 0.4
+
+Models written for 0.4 run unchanged. The [0.4.0 guide](0.4.0/index.md) stays available.
 
 ## Upgrade from 0.3
 
