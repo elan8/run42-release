@@ -87,6 +87,7 @@ Run42 needs Cadlo 0.4.1 or later and refuses an older one with its version.
 
 ## Limits
 
-- Ports carry numbers: a Cadlo block with a boolean or enum port cannot be mapped yet.
+- Ports carry numbers and booleans: a flag input is true when the plant value is not zero, and a flag output writes a
+  Boolean attribute as `true` or `false` and a numeric attribute as 1 or 0. A block with an enum port cannot be mapped yet.
 - Sensor models are not applied to Cadlo inputs.
 - The run record's source fingerprint covers the `.cadlo` files beside the source, not its exact imports.

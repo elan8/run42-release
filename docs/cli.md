@@ -20,7 +20,7 @@ are included automatically unless a supplied library already provides them.
 | `--input NAME=VALUE[UNIT]` | Explicit constant scalar input; repeatable | No invented input values |
 | `--rtol` | Relative solver tolerance | 1e-6 |
 | `--atol` | Absolute solver tolerance | 1e-6 |
-| `--out` | Output stem for `.csv` and `.run.json` | `run42-out` |
+| `--out` | Output stem for `.csv`, `.svg` (a plot of the first six signals) and `.run.json` | `run42-out` |
 | `--stdlib` | Explicit SysML standard-library directory | Installed library, or `SPEC42_STDLIB_ROOT` |
 | `--driver` | Execution file binding a SysML state machine or LabWired firmware to the plant | None |
 | `--physical-backend` | `native` (Run42's DiffSol solver) or `rumoca` (deprecated Rumoca simulation). Since 0.3.0 | Scenario metadata, then execution file, then `native` |
@@ -50,7 +50,7 @@ defaults to `verdicts.json`.
 | `--scenario` | `SimulationScenario` for the physical cases, including coupled cases. When the scenario carries `@SampledController` and `@LabWiredFirmware` wiring, it also supplies the firmware execution | None |
 | `--out` | Where the verdict records are written | `verdicts.json` |
 | `--junit` | Write the verdicts to a JUnit XML file as well | None |
-| `--trace-dir` | Directory for each case's recorded signals (`<case>.csv`) and plot (`<case>.svg`) | None |
+| `--trace-dir` | Directory for each case's recorded signals (`<case>.csv`), the inspect plot (`<case>.svg`) and the report plot (`<case>.report.svg`) | None |
 | `--trace-points` | Override the output grid for an uncoupled physical case | Scenario output interval if selected, otherwise 200 points |
 | `--trace-signal` | Extra plant variable to record, such as `plant.w`; repeatable | None |
 | `--stdlib` | Explicit SysML standard-library directory | Installed library |

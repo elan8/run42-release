@@ -1,15 +1,17 @@
 # Results and verification
 
-`run42 run --out rc` writes two files:
+`run42 run --out rc` writes three files:
 
 - `rc.csv`: trajectory samples, with time followed by named component variables.
   Columns use the Modelica names inside each part, such as `capacitor.v` or
   `capacitor.p.v` for the voltage at its positive pin.
+- `rc.svg`: a plot of the first six signals over time, overlaid; it says when there are more (the CSV has
+  all of them). Use it to see the result; use the CSV and the run record to rely on it.
 - `rc.run.json`: the run's model/publication identity, source and library
   fingerprints, actual engine, solver settings, input values, initial inputs,
   omitted connections and execution provenance.
 
-Keep both. A plot without its run record loses the information needed to assess
+Keep the CSV and the run record together. A plot without its run record loses the information needed to assess
 and reproduce it. Changing a source file during execution invalidates the run.
 
 ## Values the model leaves to Modelica
@@ -87,7 +89,9 @@ verdict JSON. The report treats failed checks as failures, inconclusive or
 failed executions as errors, and `not_run` cases as skipped.
 
 With `--trace-dir`, each case also writes its recorded signals as CSV and a plot
-as SVG; the verdict's evidence names both files with their hashes.
+as SVG; the verdict's evidence names both files with their hashes. It also writes a report plot
+(`<case>.report.svg`) for the signals the case limits: the bounds read from the case and the first violation. The
+verdict records it as `report_plot` and `report_plot_sha256`.
 
 Sampled coupling records the observation boundaries and the absence of a
 continuous crossing-time error bound. See the full

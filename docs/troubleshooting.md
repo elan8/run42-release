@@ -15,6 +15,8 @@ consequence.
 | `… has no value Run42 can use` | The value's expression does not evaluate, usually because a unit or name does not resolve; the warning above names it. SysML writes `[milli * s]`, not `[ms]`. Inside a part with its own feature named like a unit, such as a mass's `m`, write `[SI::m]`. |
 | `warning: … has no value; the Modelica class default … applies` | The part declares the attribute but the model leaves it empty. Give it a value. |
 | `state … contains the nested state …` | Nested states are not supported yet; flatten them into one level of states. |
+| `unresolved: no element named …` followed by `This workspace defines the scenarios: …` | The scenario name is misspelt or missing. Use one of the listed scenarios; `Did you mean …?` names the closest. Abstract base scenarios are not listed. |
+| `warning: … is not connected to anything; if the part is meant to be wired in, a connect is missing.` | A Modelica connector that no `connect` reaches. Add the `connect`, or the model describes a different system than you meant. The run record keeps these as `unconnected_connectors`. |
 | A case is `not_run` | Pass that case's execution file with another `--driver`. |
 | Names become ambiguous | Do not add a second copy of the domain library. Supply extra paths only for project libraries the model needs. |
 | Unbound or missing Modelica input | Supply a compatible `--input` or an explicit driver binding. A synthesized zero is not an authored default. |
